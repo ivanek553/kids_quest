@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <p>
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </p>
+        <p>
+            {{ form.password.label_tag }}
+            {{ form.password }}
+        </p>
+        <input type="submit" value="Войти">
+        <input type="hidden" name="next", value="{{ next }}">
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль сотрудника{% endblock %}
+
+{% block content %}
+
+    <h1>Информация о сотруднике</h1>
+    <p>Имя сотрудника: {{ employee.name }}</p>
+    <p>Возраст: {{ employee.age }}</p>
+    <p>Должность: {{ employee.post }}</p>
+    <p>Зарплата: {{ employee.salary }}</p>
+    <h1>Команда: {{ employee.team }}</h1>
+    <p>Кабинет: {{ employee.team.office }}</p>
+    <p>Бюджет: {{ employee.team.budget }}</p>
+{% endblock %}

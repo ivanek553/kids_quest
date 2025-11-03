@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Сотрудники{% endblock %}
+
+{% block content %}
+
+    <h1>Имена всех сотрудников:</h1>
+    <ul>
+      {% for name in employees %}
+
+      <li><a href="{% url 'home' %}">{{ name.name }}</a></li>
+
+      {% endfor %}
+    </ul>
+
+{% endblock %}

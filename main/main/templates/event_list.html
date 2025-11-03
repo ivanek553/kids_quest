@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Список мероприятий{% endblock %}
+
+{% block content %}
+<h1>Список мероприятий</h1>
+
+    <!-- Форма поиска по дате -->
+    <form method="GET" action="{% url 'event_list' %}">
+        <label for="date">Поиск по дате:</label>
+        <input type="date" id="date" name="date">
+        <button type="submit">Поиск</button>
+    </form>
+
+    <ul>
+        {% for event in event %}
+            <li>
+                <strong>Название:</strong> {{ event.name }}<br>
+                <strong>Дата:</strong> {{ event.data }}<br>
+                <strong>Бюджет:</strong> {{ event.cost }} руб.<br>
+                <strong>Описание:</strong> {{ event.description }}
+            </li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
